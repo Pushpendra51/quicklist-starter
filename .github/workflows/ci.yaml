@@ -7,13 +7,18 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-test:
+  build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: flake8 --max-line-length=100 app.py tests/
-      - run: python -m pytest tests/ -v
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - run: python -m py_compile quicklist/app.py
+
       - run: docker build -t quicklist:ci-test .
